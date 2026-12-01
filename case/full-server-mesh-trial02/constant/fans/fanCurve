@@ -1,0 +1,20 @@
+// Fan performance curve
+// Source: Internship brief, page 2
+//
+// Volumetric flow rate: m3/s
+// Pressure rise: Pa
+
+fanCurve
+{
+    type                table;
+
+    values
+    (
+        (0          640)
+        (0.01133      0)
+    );
+
+    interpolationScheme linear;
+
+    outOfBounds         clamp;
+}

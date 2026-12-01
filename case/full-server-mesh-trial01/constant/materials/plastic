@@ -1,0 +1,30 @@
+// PBT-GF30, LCP, PC/ABS
+// Source: Internship brief, page 3
+
+#include "solidModel"
+
+mixture
+{
+    specie
+    {
+        nMoles      1;
+        molWeight   1;
+    }
+
+    thermodynamics
+    {
+        Hf          0;
+        Sf          0;
+        Cp          1300;
+    }
+
+    transport
+    {
+        kappa       0.25;
+    }
+
+    equationOfState
+    {
+        rho         1500;
+    }
+}

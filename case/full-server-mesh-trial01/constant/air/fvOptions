@@ -1,0 +1,178 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvOptions;
+}
+
+// ============================================================
+// SIX INDEPENDENT FAN MOMENTUM SOURCES
+//
+// Flow direction: positive Z
+// Source thickness: 10 mm
+// Shared pressure-flow curve
+// ============================================================
+
+
+// ============================================================
+// Fan000
+// Centre X: 0.040 m
+// ============================================================
+
+Fan000_MomentumSource
+{
+    type            fanMomentumSource;
+
+    active          true;
+
+    selectionMode   cellZone;
+
+    cellZone        Fan000_air;
+
+    faceZone        Fan000_faces;
+
+    flowDir         (0 0 1);
+
+    thickness       0.010;
+
+    U               U;
+
+    #include "../fans/fanCurve"
+}
+
+
+// ============================================================
+// Fan001
+// Centre X: 0.092 m
+// ============================================================
+
+Fan001_MomentumSource
+{
+    type            fanMomentumSource;
+
+    active          true;
+
+    selectionMode   cellZone;
+
+    cellZone        Fan001_air;
+
+    faceZone        Fan001_faces;
+
+    flowDir         (0 0 1);
+
+    thickness       0.010;
+
+    U               U;
+
+    #include "../fans/fanCurve"
+}
+
+
+// ============================================================
+// Fan002
+// Centre X: 0.144 m
+// ============================================================
+
+Fan002_MomentumSource
+{
+    type            fanMomentumSource;
+
+    active          true;
+
+    selectionMode   cellZone;
+
+    cellZone        Fan002_air;
+
+    faceZone        Fan002_faces;
+
+    flowDir         (0 0 1);
+
+    thickness       0.010;
+
+    U               U;
+
+    #include "../fans/fanCurve"
+}
+
+
+// ============================================================
+// Fan003
+// Centre X: 0.196 m
+// ============================================================
+
+Fan003_MomentumSource
+{
+    type            fanMomentumSource;
+
+    active          true;
+
+    selectionMode   cellZone;
+
+    cellZone        Fan003_air;
+
+    faceZone        Fan003_faces;
+
+    flowDir         (0 0 1);
+
+    thickness       0.010;
+
+    U               U;
+
+    #include "../fans/fanCurve"
+}
+
+
+// ============================================================
+// Fan004
+// Centre X: 0.248 m
+// ============================================================
+
+Fan004_MomentumSource
+{
+    type            fanMomentumSource;
+
+    active          true;
+
+    selectionMode   cellZone;
+
+    cellZone        Fan004_air;
+
+    faceZone        Fan004_faces;
+
+    flowDir         (0 0 1);
+
+    thickness       0.010;
+
+    U               U;
+
+    #include "../fans/fanCurve"
+}
+
+
+// ============================================================
+// Fan005
+// Centre X: 0.300 m
+// ============================================================
+
+Fan005_MomentumSource
+{
+    type            fanMomentumSource;
+
+    active          true;
+
+    selectionMode   cellZone;
+
+    cellZone        Fan005_air;
+
+    faceZone        Fan005_faces;
+
+    flowDir         (0 0 1);
+
+    thickness       0.010;
+
+    U               U;
+
+    #include "../fans/fanCurve"
+}
+

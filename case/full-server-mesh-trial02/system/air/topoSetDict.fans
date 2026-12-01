@@ -1,0 +1,357 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      topoSetDict;
+}
+
+// Execute only after separating the solid and fluid regions.
+//
+// Each fan requires:
+//     1 cellSet
+//     1 cellZone
+//     1 faceSet
+//     1 faceZone
+
+actions
+(
+
+    // ========================================================
+    // Fan000
+    // ========================================================
+
+    // Select fluid cells inside fan passage
+
+    {
+        name    Fan000_cells;
+        type    cellSet;
+        action  new;
+        source  cylinderToCell;
+
+        point1  (0.040 0.0215 0.140);
+        point2  (0.040 0.0215 0.150);
+
+        radius  0.020;
+    }
+
+    // Convert selected cells into a cell zone
+
+    {
+        name    Fan000_air;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+
+        set     Fan000_cells;
+    }
+
+    // Select exterior faces of the fan cell set
+
+    {
+        name    Fan000_boundaryFaces;
+        type    faceSet;
+        action  new;
+        source  cellToFace;
+
+        set     Fan000_cells;
+        option  outside;
+    }
+
+    // Convert surrounding faces into an oriented face zone
+
+    {
+        name    Fan000_faces;
+        type    faceZoneSet;
+        action  new;
+        source  setsToFaceZone;
+
+        faceSet Fan000_boundaryFaces;
+        cellSet Fan000_cells;
+
+        flip    false;
+    }
+
+
+    // ========================================================
+    // Fan001
+    // ========================================================
+
+    // Select fluid cells inside fan passage
+
+    {
+        name    Fan001_cells;
+        type    cellSet;
+        action  new;
+        source  cylinderToCell;
+
+        point1  (0.092 0.0215 0.140);
+        point2  (0.092 0.0215 0.150);
+
+        radius  0.020;
+    }
+
+    // Convert selected cells into a cell zone
+
+    {
+        name    Fan001_air;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+
+        set     Fan001_cells;
+    }
+
+    // Select exterior faces of the fan cell set
+
+    {
+        name    Fan001_boundaryFaces;
+        type    faceSet;
+        action  new;
+        source  cellToFace;
+
+        set     Fan001_cells;
+        option  outside;
+    }
+
+    // Convert surrounding faces into an oriented face zone
+
+    {
+        name    Fan001_faces;
+        type    faceZoneSet;
+        action  new;
+        source  setsToFaceZone;
+
+        faceSet Fan001_boundaryFaces;
+        cellSet Fan001_cells;
+
+        flip    false;
+    }
+
+
+    // ========================================================
+    // Fan002
+    // ========================================================
+
+    // Select fluid cells inside fan passage
+
+    {
+        name    Fan002_cells;
+        type    cellSet;
+        action  new;
+        source  cylinderToCell;
+
+        point1  (0.144 0.0215 0.140);
+        point2  (0.144 0.0215 0.150);
+
+        radius  0.020;
+    }
+
+    // Convert selected cells into a cell zone
+
+    {
+        name    Fan002_air;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+
+        set     Fan002_cells;
+    }
+
+    // Select exterior faces of the fan cell set
+
+    {
+        name    Fan002_boundaryFaces;
+        type    faceSet;
+        action  new;
+        source  cellToFace;
+
+        set     Fan002_cells;
+        option  outside;
+    }
+
+    // Convert surrounding faces into an oriented face zone
+
+    {
+        name    Fan002_faces;
+        type    faceZoneSet;
+        action  new;
+        source  setsToFaceZone;
+
+        faceSet Fan002_boundaryFaces;
+        cellSet Fan002_cells;
+
+        flip    false;
+    }
+
+
+    // ========================================================
+    // Fan003
+    // ========================================================
+
+    // Select fluid cells inside fan passage
+
+    {
+        name    Fan003_cells;
+        type    cellSet;
+        action  new;
+        source  cylinderToCell;
+
+        point1  (0.196 0.0215 0.140);
+        point2  (0.196 0.0215 0.150);
+
+        radius  0.020;
+    }
+
+    // Convert selected cells into a cell zone
+
+    {
+        name    Fan003_air;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+
+        set     Fan003_cells;
+    }
+
+    // Select exterior faces of the fan cell set
+
+    {
+        name    Fan003_boundaryFaces;
+        type    faceSet;
+        action  new;
+        source  cellToFace;
+
+        set     Fan003_cells;
+        option  outside;
+    }
+
+    // Convert surrounding faces into an oriented face zone
+
+    {
+        name    Fan003_faces;
+        type    faceZoneSet;
+        action  new;
+        source  setsToFaceZone;
+
+        faceSet Fan003_boundaryFaces;
+        cellSet Fan003_cells;
+
+        flip    false;
+    }
+
+
+    // ========================================================
+    // Fan004
+    // ========================================================
+
+    // Select fluid cells inside fan passage
+
+    {
+        name    Fan004_cells;
+        type    cellSet;
+        action  new;
+        source  cylinderToCell;
+
+        point1  (0.248 0.0215 0.140);
+        point2  (0.248 0.0215 0.150);
+
+        radius  0.020;
+    }
+
+    // Convert selected cells into a cell zone
+
+    {
+        name    Fan004_air;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+
+        set     Fan004_cells;
+    }
+
+    // Select exterior faces of the fan cell set
+
+    {
+        name    Fan004_boundaryFaces;
+        type    faceSet;
+        action  new;
+        source  cellToFace;
+
+        set     Fan004_cells;
+        option  outside;
+    }
+
+    // Convert surrounding faces into an oriented face zone
+
+    {
+        name    Fan004_faces;
+        type    faceZoneSet;
+        action  new;
+        source  setsToFaceZone;
+
+        faceSet Fan004_boundaryFaces;
+        cellSet Fan004_cells;
+
+        flip    false;
+    }
+
+
+    // ========================================================
+    // Fan005
+    // ========================================================
+
+    // Select fluid cells inside fan passage
+
+    {
+        name    Fan005_cells;
+        type    cellSet;
+        action  new;
+        source  cylinderToCell;
+
+        point1  (0.300 0.0215 0.140);
+        point2  (0.300 0.0215 0.150);
+
+        radius  0.020;
+    }
+
+    // Convert selected cells into a cell zone
+
+    {
+        name    Fan005_air;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+
+        set     Fan005_cells;
+    }
+
+    // Select exterior faces of the fan cell set
+
+    {
+        name    Fan005_boundaryFaces;
+        type    faceSet;
+        action  new;
+        source  cellToFace;
+
+        set     Fan005_cells;
+        option  outside;
+    }
+
+    // Convert surrounding faces into an oriented face zone
+
+    {
+        name    Fan005_faces;
+        type    faceZoneSet;
+        action  new;
+        source  setsToFaceZone;
+
+        faceSet Fan005_boundaryFaces;
+        cellSet Fan005_cells;
+
+        flip    false;
+    }
+
+);
+
+// ************************************************************************* //

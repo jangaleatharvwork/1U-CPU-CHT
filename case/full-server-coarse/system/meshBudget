@@ -1,0 +1,5 @@
+maxLocalCells       200000000;
+maxGlobalCells      300000000;
+minRefinementCells  0;
+nCellsBetweenLevels 3;
+maxLoadUnbalance    0.1;

@@ -1,0 +1,283 @@
+CPU_Die.stl
+{
+    type triSurfaceMesh;
+    name CPU_Die;
+}
+
+CPU_Lid.stl
+{
+    type triSurfaceMesh;
+    name CPU_Lid;
+}
+
+CPU_Heatsink.stl
+{
+    type triSurfaceMesh;
+    name CPU_Heatsink;
+}
+
+Air_Shroud.stl
+{
+    type triSurfaceMesh;
+    name Air_Shroud;
+}
+
+DIMM000_PCB.stl
+{
+    type triSurfaceMesh;
+    name DIMM000_PCB;
+}
+
+DIMM000_DRAM.stl
+{
+    type triSurfaceMesh;
+    name DIMM000_DRAM;
+}
+
+DIMM000_Slot.stl
+{
+    type triSurfaceMesh;
+    name DIMM000_Slot;
+}
+
+Mainboard.stl
+{
+    type triSurfaceMesh;
+    name Mainboard;
+}
+
+
+// ============================================================
+// UNIQUE COMPONENTS
+// ============================================================
+
+BMC.stl                 { type triSurfaceMesh; name BMC; }
+Base_Pan.stl            { type triSurfaceMesh; name Base_Pan; }
+CPU_Socket.stl          { type triSurfaceMesh; name CPU_Socket; }
+CPU_Substrate.stl       { type triSurfaceMesh; name CPU_Substrate; }
+Drive_Backplane.stl     { type triSurfaceMesh; name Drive_Backplane; }
+Drive_Cage.stl          { type triSurfaceMesh; name Drive_Cage; }
+Fan_Bulkhead.stl        { type triSurfaceMesh; name Fan_Bulkhead; }
+Front_Bezel.stl         { type triSurfaceMesh; name Front_Bezel; }
+NIC_Bracket.stl         { type triSurfaceMesh; name NIC_Bracket; }
+NIC_Card.stl            { type triSurfaceMesh; name NIC_Card; }
+NIC_Connector.stl       { type triSurfaceMesh; name NIC_Connector; }
+NIC_Controller.stl      { type triSurfaceMesh; name NIC_Controller; }
+NIC_Heatsink.stl        { type triSurfaceMesh; name NIC_Heatsink; }
+PCH_Heatsink.stl        { type triSurfaceMesh; name PCH_Heatsink; }
+PCH_Package.stl         { type triSurfaceMesh; name PCH_Package; }
+PSU.stl                 { type triSurfaceMesh; name PSU; }
+RJ45_Connector.stl      { type triSurfaceMesh; name RJ45_Connector; }
+Rear_Panel.stl          { type triSurfaceMesh; name Rear_Panel; }
+Retention_Frame.stl     { type triSurfaceMesh; name Retention_Frame; }
+Side_Wall.stl           { type triSurfaceMesh; name Side_Wall; }
+Side_Wall001.stl        { type triSurfaceMesh; name Side_Wall001; }
+Top_Cover.stl           { type triSurfaceMesh; name Top_Cover; }
+USB_Connector.stl       { type triSurfaceMesh; name USB_Connector; }
+VGA_Connector.stl       { type triSurfaceMesh; name VGA_Connector; }
+VRM_Heatsink.stl        { type triSurfaceMesh; name VRM_Heatsink; }
+VRM_Pad.stl             { type triSurfaceMesh; name VRM_Pad; }
+
+
+// ============================================================
+// RAM MODULES
+// DIMM000 is already registered above
+// ============================================================
+
+// DIMM 001
+DIMM001_PCB.stl  { type triSurfaceMesh; name DIMM001_PCB; }
+DIMM001_DRAM.stl { type triSurfaceMesh; name DIMM001_DRAM; }
+DIMM001_Slot.stl { type triSurfaceMesh; name DIMM001_Slot; }
+
+// DIMM 002
+DIMM002_PCB.stl  { type triSurfaceMesh; name DIMM002_PCB; }
+DIMM002_DRAM.stl { type triSurfaceMesh; name DIMM002_DRAM; }
+DIMM002_Slot.stl { type triSurfaceMesh; name DIMM002_Slot; }
+
+// DIMM 003
+DIMM003_PCB.stl  { type triSurfaceMesh; name DIMM003_PCB; }
+DIMM003_DRAM.stl { type triSurfaceMesh; name DIMM003_DRAM; }
+DIMM003_Slot.stl { type triSurfaceMesh; name DIMM003_Slot; }
+
+// DIMM 004
+DIMM004_PCB.stl  { type triSurfaceMesh; name DIMM004_PCB; }
+DIMM004_DRAM.stl { type triSurfaceMesh; name DIMM004_DRAM; }
+DIMM004_Slot.stl { type triSurfaceMesh; name DIMM004_Slot; }
+
+// DIMM 005
+DIMM005_PCB.stl  { type triSurfaceMesh; name DIMM005_PCB; }
+DIMM005_DRAM.stl { type triSurfaceMesh; name DIMM005_DRAM; }
+DIMM005_Slot.stl { type triSurfaceMesh; name DIMM005_Slot; }
+
+// DIMM 006
+DIMM006_PCB.stl  { type triSurfaceMesh; name DIMM006_PCB; }
+DIMM006_DRAM.stl { type triSurfaceMesh; name DIMM006_DRAM; }
+DIMM006_Slot.stl { type triSurfaceMesh; name DIMM006_Slot; }
+
+// DIMM 007
+DIMM007_PCB.stl  { type triSurfaceMesh; name DIMM007_PCB; }
+DIMM007_DRAM.stl { type triSurfaceMesh; name DIMM007_DRAM; }
+DIMM007_Slot.stl { type triSurfaceMesh; name DIMM007_Slot; }
+
+// DIMM 008
+DIMM008_PCB.stl  { type triSurfaceMesh; name DIMM008_PCB; }
+DIMM008_DRAM.stl { type triSurfaceMesh; name DIMM008_DRAM; }
+DIMM008_Slot.stl { type triSurfaceMesh; name DIMM008_Slot; }
+
+// DIMM 009
+DIMM009_PCB.stl  { type triSurfaceMesh; name DIMM009_PCB; }
+DIMM009_DRAM.stl { type triSurfaceMesh; name DIMM009_DRAM; }
+DIMM009_Slot.stl { type triSurfaceMesh; name DIMM009_Slot; }
+
+// DIMM 010
+DIMM010_PCB.stl  { type triSurfaceMesh; name DIMM010_PCB; }
+DIMM010_DRAM.stl { type triSurfaceMesh; name DIMM010_DRAM; }
+DIMM010_Slot.stl { type triSurfaceMesh; name DIMM010_Slot; }
+
+// DIMM 011
+DIMM011_PCB.stl  { type triSurfaceMesh; name DIMM011_PCB; }
+DIMM011_DRAM.stl { type triSurfaceMesh; name DIMM011_DRAM; }
+DIMM011_Slot.stl { type triSurfaceMesh; name DIMM011_Slot; }
+
+// DIMM 012
+DIMM012_PCB.stl  { type triSurfaceMesh; name DIMM012_PCB; }
+DIMM012_DRAM.stl { type triSurfaceMesh; name DIMM012_DRAM; }
+DIMM012_Slot.stl { type triSurfaceMesh; name DIMM012_Slot; }
+
+// DIMM 013
+DIMM013_PCB.stl  { type triSurfaceMesh; name DIMM013_PCB; }
+DIMM013_DRAM.stl { type triSurfaceMesh; name DIMM013_DRAM; }
+DIMM013_Slot.stl { type triSurfaceMesh; name DIMM013_Slot; }
+
+// DIMM 014
+DIMM014_PCB.stl  { type triSurfaceMesh; name DIMM014_PCB; }
+DIMM014_DRAM.stl { type triSurfaceMesh; name DIMM014_DRAM; }
+DIMM014_Slot.stl { type triSurfaceMesh; name DIMM014_Slot; }
+
+// DIMM 015
+DIMM015_PCB.stl  { type triSurfaceMesh; name DIMM015_PCB; }
+DIMM015_DRAM.stl { type triSurfaceMesh; name DIMM015_DRAM; }
+DIMM015_Slot.stl { type triSurfaceMesh; name DIMM015_Slot; }
+
+
+// ============================================================
+// FAN FRAMES
+// ============================================================
+
+Fan_Frame_instance000.stl { type triSurfaceMesh; name Fan_Frame_instance000; }
+Fan_Frame_instance001.stl { type triSurfaceMesh; name Fan_Frame_instance001; }
+Fan_Frame_instance002.stl { type triSurfaceMesh; name Fan_Frame_instance002; }
+Fan_Frame_instance003.stl { type triSurfaceMesh; name Fan_Frame_instance003; }
+Fan_Frame_instance004.stl { type triSurfaceMesh; name Fan_Frame_instance004; }
+Fan_Frame_instance005.stl { type triSurfaceMesh; name Fan_Frame_instance005; }
+
+
+// ============================================================
+// FAN HUBS
+// ============================================================
+
+Fan_Hub_instance000.stl { type triSurfaceMesh; name Fan_Hub_instance000; }
+Fan_Hub_instance001.stl { type triSurfaceMesh; name Fan_Hub_instance001; }
+Fan_Hub_instance002.stl { type triSurfaceMesh; name Fan_Hub_instance002; }
+Fan_Hub_instance003.stl { type triSurfaceMesh; name Fan_Hub_instance003; }
+Fan_Hub_instance004.stl { type triSurfaceMesh; name Fan_Hub_instance004; }
+Fan_Hub_instance005.stl { type triSurfaceMesh; name Fan_Hub_instance005; }
+
+
+// ============================================================
+// SSD HOUSINGS
+// ============================================================
+
+Drive_2p_instance000.stl { type triSurfaceMesh; name Drive_2p_instance000; }
+Drive_2p_instance001.stl { type triSurfaceMesh; name Drive_2p_instance001; }
+Drive_2p_instance002.stl { type triSurfaceMesh; name Drive_2p_instance002; }
+Drive_2p_instance003.stl { type triSurfaceMesh; name Drive_2p_instance003; }
+
+
+// ============================================================
+// DRIVE CARRIERS
+// ============================================================
+
+Drive_Carrier_instance000.stl { type triSurfaceMesh; name Drive_Carrier_instance000; }
+Drive_Carrier_instance001.stl { type triSurfaceMesh; name Drive_Carrier_instance001; }
+Drive_Carrier_instance002.stl { type triSurfaceMesh; name Drive_Carrier_instance002; }
+Drive_Carrier_instance003.stl { type triSurfaceMesh; name Drive_Carrier_instance003; }
+
+
+// ============================================================
+// DRIVE CONNECTORS
+// ============================================================
+
+Drive_Connector_instance000.stl { type triSurfaceMesh; name Drive_Connector_instance000; }
+Drive_Connector_instance001.stl { type triSurfaceMesh; name Drive_Connector_instance001; }
+Drive_Connector_instance002.stl { type triSurfaceMesh; name Drive_Connector_instance002; }
+Drive_Connector_instance003.stl { type triSurfaceMesh; name Drive_Connector_instance003; }
+
+
+// ============================================================
+// VRM POWER STAGES
+// ============================================================
+
+VRM_Stage_instance000.stl { type triSurfaceMesh; name VRM_Stage_instance000; }
+VRM_Stage_instance001.stl { type triSurfaceMesh; name VRM_Stage_instance001; }
+VRM_Stage_instance002.stl { type triSurfaceMesh; name VRM_Stage_instance002; }
+VRM_Stage_instance003.stl { type triSurfaceMesh; name VRM_Stage_instance003; }
+VRM_Stage_instance004.stl { type triSurfaceMesh; name VRM_Stage_instance004; }
+VRM_Stage_instance005.stl { type triSurfaceMesh; name VRM_Stage_instance005; }
+VRM_Stage_instance006.stl { type triSurfaceMesh; name VRM_Stage_instance006; }
+VRM_Stage_instance007.stl { type triSurfaceMesh; name VRM_Stage_instance007; }
+
+
+// ============================================================
+// VRM INDUCTORS
+// ============================================================
+
+VRM_Inductor_instance000.stl { type triSurfaceMesh; name VRM_Inductor_instance000; }
+VRM_Inductor_instance001.stl { type triSurfaceMesh; name VRM_Inductor_instance001; }
+VRM_Inductor_instance002.stl { type triSurfaceMesh; name VRM_Inductor_instance002; }
+VRM_Inductor_instance003.stl { type triSurfaceMesh; name VRM_Inductor_instance003; }
+VRM_Inductor_instance004.stl { type triSurfaceMesh; name VRM_Inductor_instance004; }
+VRM_Inductor_instance005.stl { type triSurfaceMesh; name VRM_Inductor_instance005; }
+VRM_Inductor_instance006.stl { type triSurfaceMesh; name VRM_Inductor_instance006; }
+VRM_Inductor_instance007.stl { type triSurfaceMesh; name VRM_Inductor_instance007; }
+
+
+// ============================================================
+// CAPACITORS
+// ============================================================
+
+Capacitor_instance000.stl { type triSurfaceMesh; name Capacitor_instance000; }
+Capacitor_instance001.stl { type triSurfaceMesh; name Capacitor_instance001; }
+Capacitor_instance002.stl { type triSurfaceMesh; name Capacitor_instance002; }
+Capacitor_instance003.stl { type triSurfaceMesh; name Capacitor_instance003; }
+Capacitor_instance004.stl { type triSurfaceMesh; name Capacitor_instance004; }
+Capacitor_instance005.stl { type triSurfaceMesh; name Capacitor_instance005; }
+Capacitor_instance006.stl { type triSurfaceMesh; name Capacitor_instance006; }
+Capacitor_instance007.stl { type triSurfaceMesh; name Capacitor_instance007; }
+
+
+// ============================================================
+// MAINBOARD STANDOFFS
+// ============================================================
+
+Standoff_instance000.stl { type triSurfaceMesh; name Standoff_instance000; }
+Standoff_instance001.stl { type triSurfaceMesh; name Standoff_instance001; }
+Standoff_instance002.stl { type triSurfaceMesh; name Standoff_instance002; }
+Standoff_instance003.stl { type triSurfaceMesh; name Standoff_instance003; }
+Standoff_instance004.stl { type triSurfaceMesh; name Standoff_instance004; }
+Standoff_instance005.stl { type triSurfaceMesh; name Standoff_instance005; }
+Standoff_instance006.stl { type triSurfaceMesh; name Standoff_instance006; }
+Standoff_instance007.stl { type triSurfaceMesh; name Standoff_instance007; }
+
+
+// ============================================================
+// SFP CAGES
+// ============================================================
+
+SFP_Cage_instance000.stl { type triSurfaceMesh; name SFP_Cage_instance000; }
+SFP_Cage_instance001.stl { type triSurfaceMesh; name SFP_Cage_instance001; }
+
+
+// ============================================================
+// END OF GEOMETRY SURFACE DEFINITIONS
+// ============================================================

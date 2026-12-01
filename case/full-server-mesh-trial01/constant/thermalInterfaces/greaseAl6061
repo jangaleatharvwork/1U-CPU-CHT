@@ -1,0 +1,5 @@
+// PCH and NIC package-to-heatsink interfaces
+// Corrected for additional Al 6061-T6 thickness
+
+thicknessLayers (0.00009760479042);
+kappaLayers     (4.0);

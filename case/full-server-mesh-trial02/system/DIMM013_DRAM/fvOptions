@@ -1,0 +1,27 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvOptions;
+}
+
+// Region: DIMM013_DRAM
+// Total heat generation: 7 W
+// Source: Internship brief, page 2
+
+DIMM013_DRAM_HeatSource
+{
+    type            scalarSemiImplicitSource;
+
+    active          true;
+
+    selectionMode   all;
+
+    volumeMode      absolute;
+
+    sources
+    {
+        h           (7 0);
+    }
+}

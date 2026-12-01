@@ -1,0 +1,27 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvOptions;
+}
+
+// CPU die heat generation
+// Total power: 250 W
+// Source: Internship brief, page 2
+
+CPU_Die_HeatSource
+{
+    type            scalarSemiImplicitSource;
+
+    active          true;
+
+    selectionMode   all;
+
+    volumeMode      absolute;
+
+    sources
+    {
+        h           (250 0);
+    }
+}

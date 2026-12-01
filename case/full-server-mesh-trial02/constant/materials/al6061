@@ -1,0 +1,30 @@
+// Aluminium 6061-T6
+// Source: Internship brief, page 3
+
+#include "solidModel"
+
+mixture
+{
+    specie
+    {
+        nMoles      1;
+        molWeight   1;
+    }
+
+    thermodynamics
+    {
+        Hf          0;
+        Sf          0;
+        Cp          896;
+    }
+
+    transport
+    {
+        kappa       167;
+    }
+
+    equationOfState
+    {
+        rho         2700;
+    }
+}

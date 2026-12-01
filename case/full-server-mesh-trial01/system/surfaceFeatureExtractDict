@@ -1,0 +1,75 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      surfaceFeatureExtractDict;
+}
+
+CPU_Heatsink.stl
+{
+    extractionMethod extractFromSurface;
+
+    extractFromSurfaceCoeffs
+    {
+        includedAngle 150;
+    }
+
+    writeObj no;
+}
+
+Air_Shroud.stl
+{
+    extractionMethod extractFromSurface;
+
+    extractFromSurfaceCoeffs
+    {
+        includedAngle 150;
+    }
+
+    writeObj no;
+}
+
+Fan_Bulkhead.stl
+{
+    extractionMethod extractFromSurface;
+
+    extractFromSurfaceCoeffs
+    {
+        includedAngle 150;
+    }
+
+    writeObj no;
+}
+
+Front_Bezel.stl
+{
+    extractionMethod extractFromSurface;
+
+    extractFromSurfaceCoeffs
+    {
+        includedAngle 150;
+    }
+
+    writeObj no;
+}
+
+Rear_Panel.stl
+{
+    extractionMethod extractFromSurface;
+
+    extractFromSurfaceCoeffs
+    {
+        includedAngle 150;
+    }
+
+    writeObj no;
+}
+

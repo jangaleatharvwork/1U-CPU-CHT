@@ -1,0 +1,13 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      thermophysicalProperties;
+}
+
+// Region: Side_Wall001
+// Material: steel
+// Thermal properties: Internship brief, page 3
+
+#include "../materials/steel"

@@ -1,0 +1,13 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      thermophysicalProperties;
+}
+
+// Region: Fan_Frame_instance004
+// Material: plastic
+// Thermal properties: Internship brief, page 3
+
+#include "../materials/plastic"

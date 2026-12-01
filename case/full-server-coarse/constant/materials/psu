@@ -1,0 +1,30 @@
+// PSU lumped block
+// Source: Internship brief, page 3
+
+#include "solidModel"
+
+mixture
+{
+    specie
+    {
+        nMoles      1;
+        molWeight   1;
+    }
+
+    thermodynamics
+    {
+        Hf          0;
+        Sf          0;
+        Cp          1000;
+    }
+
+    transport
+    {
+        kappa       2.0;
+    }
+
+    equationOfState
+    {
+        rho         1200;
+    }
+}

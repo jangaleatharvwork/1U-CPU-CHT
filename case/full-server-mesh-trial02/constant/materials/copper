@@ -1,0 +1,30 @@
+// Copper C1100
+// Source: Internship brief, page 3
+
+#include "solidModel"
+
+mixture
+{
+    specie
+    {
+        nMoles      1;
+        molWeight   1;
+    }
+
+    thermodynamics
+    {
+        Hf          0;
+        Sf          0;
+        Cp          385;
+    }
+
+    transport
+    {
+        kappa       391;
+    }
+
+    equationOfState
+    {
+        rho         8900;
+    }
+}

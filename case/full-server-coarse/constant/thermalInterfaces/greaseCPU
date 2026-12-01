@@ -1,0 +1,5 @@
+// CPU lid to CPU heatsink
+// Corrected for additional Al 6063-T5 thickness
+
+thicknessLayers (0.00009800995025);
+kappaLayers     (4.0);

@@ -1,0 +1,27 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvOptions;
+}
+
+// Region: NIC_Controller
+// Total heat generation: 12 W
+// Source: Internship brief, page 2
+
+NIC_Controller_HeatSource
+{
+    type            scalarSemiImplicitSource;
+
+    active          true;
+
+    selectionMode   all;
+
+    volumeMode      absolute;
+
+    sources
+    {
+        h           (12 0);
+    }
+}

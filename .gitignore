@@ -1,0 +1,63 @@
+# Ignore everything at project root
+/*
+
+# Git configuration
+!/.gitignore
+!/.gitattributes
+!/README.md
+
+# Include OpenFOAM cases
+!/case/
+/case/*/*
+!/case/*/system/
+!/case/*/constant/
+!/case/*/0/
+
+# Generated computational meshes
+polyMesh/
+processor[0-9]*/
+processors[0-9]*/
+
+# Generated feature meshes
+extendedFeatureEdgeMesh/
+*.eMesh
+
+# Generated region addressing
+cellToRegion
+cellToRegion.gz
+
+# Generated simulation data
+postProcessing/
+dynamicCode/
+uniform/
+VTK/
+sets/
+*.foam
+*.OpenFOAM
+
+# Logs and diagnostics
+log.*
+*.log
+surface_diagnostics.*/
+interfaceAudit/
+
+# Mesh backups
+castellationBackup.*/
+refinementBackup.*/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

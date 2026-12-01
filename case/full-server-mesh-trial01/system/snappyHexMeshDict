@@ -1,0 +1,109 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      snappyHexMeshDict;
+}
+
+castellatedMesh true;
+snap false;
+addLayers       false;
+
+geometry
+{
+    #include "geometrySurfaces"
+}
+
+castellatedMeshControls
+{
+    #include "meshBudget"
+
+    resolveFeatureAngle 30;
+
+    allowFreeStandingZoneFaces true;
+
+    features
+    (
+        {
+            file "CPU_Heatsink.eMesh";
+            level 5;
+        }
+        {
+            file "Air_Shroud.eMesh";
+            level 4;
+        }
+        {
+            file "Fan_Bulkhead.eMesh";
+            level 4;
+        }
+        {
+            file "Front_Bezel.eMesh";
+            level 4;
+        }
+        {
+            file "Rear_Panel.eMesh";
+            level 4;
+        }
+    );
+
+    refinementSurfaces
+    {
+        #include "surfaceRefinement"
+    }
+
+    refinementRegions
+    {
+    }
+
+    locationInMesh (0.2123 0.0213 -0.0273);
+}
+
+snapControls
+{
+    nSmoothPatch 3;
+    tolerance 2;
+    nSolveIter 50;
+    nRelaxIter 5;
+
+    nFeatureSnapIter 10;
+
+    implicitFeatureSnap true;
+    explicitFeatureSnap true;
+    multiRegionFeatureSnap true;
+
+    detectNearSurfacesSnap true;
+}
+
+addLayersControls
+{
+    layers
+    {
+    }
+
+    relativeSizes true;
+    expansionRatio 1.2;
+    firstLayerThickness 0.1;
+    minThickness 1e-6;
+
+    nGrow 0;
+    featureAngle 85;
+    nRelaxIter 5;
+    nSmoothSurfaceNormals 10;
+    nSmoothNormals 3;
+    nSmoothThickness 10;
+    maxFaceThicknessRatio 0.2;
+    maxThicknessToMedialRatio 0.3;
+    minMedialAxisAngle 90;
+    nBufferCellsNoExtrude 0;
+    nLayerIter 50;
+}
+
+meshQualityControls
+{
+    #include "meshQualityDict"
+}
+
+debug 0;
+
+mergeTolerance 1e-8;

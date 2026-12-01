@@ -1,0 +1,30 @@
+// SGCC steel
+// Source: Internship brief, page 3
+
+#include "solidModel"
+
+mixture
+{
+    specie
+    {
+        nMoles      1;
+        molWeight   1;
+    }
+
+    thermodynamics
+    {
+        Hf          0;
+        Sf          0;
+        Cp          460;
+    }
+
+    transport
+    {
+        kappa       50;
+    }
+
+    equationOfState
+    {
+        rho         7850;
+    }
+}

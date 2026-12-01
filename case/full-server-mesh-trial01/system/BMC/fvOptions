@@ -1,0 +1,27 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvOptions;
+}
+
+// Region: BMC
+// Total heat generation: 3 W
+// Source: Internship brief, page 2
+
+BMC_HeatSource
+{
+    type            scalarSemiImplicitSource;
+
+    active          true;
+
+    selectionMode   all;
+
+    volumeMode      absolute;
+
+    sources
+    {
+        h           (3 0);
+    }
+}

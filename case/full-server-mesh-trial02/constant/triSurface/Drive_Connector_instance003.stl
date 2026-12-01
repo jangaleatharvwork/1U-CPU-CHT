@@ -1,0 +1,86 @@
+solid zone0
+ facet normal 0 -1 0
+  outer loop
+   vertex 0.255 0.005 0.104
+   vertex 0.285 0.005 0.104
+   vertex 0.255 0.005 0.112
+  endloop
+ endfacet
+ facet normal 0 -1 0
+  outer loop
+   vertex 0.255 0.005 0.112
+   vertex 0.285 0.005 0.104
+   vertex 0.285 0.005 0.112
+  endloop
+ endfacet
+ facet normal 1 0 0
+  outer loop
+   vertex 0.285 0.005 0.104
+   vertex 0.285 0.012 0.104
+   vertex 0.285 0.005 0.112
+  endloop
+ endfacet
+ facet normal 1 -0 0
+  outer loop
+   vertex 0.285 0.005 0.112
+   vertex 0.285 0.012 0.104
+   vertex 0.285 0.012 0.112
+  endloop
+ endfacet
+ facet normal 0 1 -0
+  outer loop
+   vertex 0.285 0.012 0.104
+   vertex 0.255 0.012 0.104
+   vertex 0.285 0.012 0.112
+  endloop
+ endfacet
+ facet normal 0 1 0
+  outer loop
+   vertex 0.285 0.012 0.112
+   vertex 0.255 0.012 0.104
+   vertex 0.255 0.012 0.112
+  endloop
+ endfacet
+ facet normal -1 0 0
+  outer loop
+   vertex 0.255 0.012 0.104
+   vertex 0.255 0.005 0.104
+   vertex 0.255 0.012 0.112
+  endloop
+ endfacet
+ facet normal -1 -0 0
+  outer loop
+   vertex 0.255 0.012 0.112
+   vertex 0.255 0.005 0.104
+   vertex 0.255 0.005 0.112
+  endloop
+ endfacet
+ facet normal 0 0 -1
+  outer loop
+   vertex 0.255 0.005 0.104
+   vertex 0.285 0.012 0.104
+   vertex 0.285 0.005 0.104
+  endloop
+ endfacet
+ facet normal 0 0 -1
+  outer loop
+   vertex 0.255 0.012 0.104
+   vertex 0.285 0.012 0.104
+   vertex 0.255 0.005 0.104
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex 0.285 0.012 0.112
+   vertex 0.255 0.005 0.112
+   vertex 0.285 0.005 0.112
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex 0.285 0.012 0.112
+   vertex 0.255 0.012 0.112
+   vertex 0.255 0.005 0.112
+  endloop
+ endfacet
+endsolid zone0

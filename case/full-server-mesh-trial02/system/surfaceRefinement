@@ -1,0 +1,1243 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+CPU_Die
+{
+    level           ( 4 4 );
+    faceZone        CPU_Die_faces;
+    cellZone        CPU_Die;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+CPU_Lid
+{
+    level           ( 4 4 );
+    faceZone        CPU_Lid_faces;
+    cellZone        CPU_Lid;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+CPU_Heatsink
+{
+    level           ( 4 4 );
+    faceZone        CPU_Heatsink_faces;
+    cellZone        CPU_Heatsink;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM000_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM000_DRAM_faces;
+    cellZone        DIMM000_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Air_Shroud
+{
+    level           ( 3 3 );
+    faceZone        Air_Shroud_faces;
+    cellZone        Air_Shroud;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM000_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM000_PCB_faces;
+    cellZone        DIMM000_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM000_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM000_Slot_faces;
+    cellZone        DIMM000_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Mainboard
+{
+    level           ( 3 3 );
+    faceZone        Mainboard_faces;
+    cellZone        Mainboard;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+BMC
+{
+    level           ( 4 4 );
+    faceZone        BMC_faces;
+    cellZone        BMC;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Base_Pan
+{
+    level           ( 3 3 );
+    faceZone        Base_Pan_faces;
+    cellZone        Base_Pan;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+CPU_Socket
+{
+    level           ( 3 3 );
+    faceZone        CPU_Socket_faces;
+    cellZone        CPU_Socket;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+CPU_Substrate
+{
+    level           ( 3 3 );
+    faceZone        CPU_Substrate_faces;
+    cellZone        CPU_Substrate;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Drive_Backplane
+{
+    level           ( 3 3 );
+    faceZone        Drive_Backplane_faces;
+    cellZone        Drive_Backplane;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Drive_Cage
+{
+    level           ( 3 3 );
+    faceZone        Drive_Cage_faces;
+    cellZone        Drive_Cage;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Fan_Bulkhead
+{
+    level           ( 3 3 );
+    faceZone        Fan_Bulkhead_faces;
+    cellZone        Fan_Bulkhead;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Front_Bezel
+{
+    level           ( 3 3 );
+    faceZone        Front_Bezel_faces;
+    cellZone        Front_Bezel;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+NIC_Bracket
+{
+    level           ( 3 3 );
+    faceZone        NIC_Bracket_faces;
+    cellZone        NIC_Bracket;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+NIC_Card
+{
+    level           ( 3 3 );
+    faceZone        NIC_Card_faces;
+    cellZone        NIC_Card;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+NIC_Connector
+{
+    level           ( 3 3 );
+    faceZone        NIC_Connector_faces;
+    cellZone        NIC_Connector;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+NIC_Controller
+{
+    level           ( 4 4 );
+    faceZone        NIC_Controller_faces;
+    cellZone        NIC_Controller;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+NIC_Heatsink
+{
+    level           ( 4 4 );
+    faceZone        NIC_Heatsink_faces;
+    cellZone        NIC_Heatsink;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+PCH_Heatsink
+{
+    level           ( 4 4 );
+    faceZone        PCH_Heatsink_faces;
+    cellZone        PCH_Heatsink;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+PCH_Package
+{
+    level           ( 4 4 );
+    faceZone        PCH_Package_faces;
+    cellZone        PCH_Package;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+PSU
+{
+    level           ( 2 2 );
+    faceZone        PSU_faces;
+    cellZone        PSU;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+RJ45_Connector
+{
+    level           ( 3 3 );
+    faceZone        RJ45_Connector_faces;
+    cellZone        RJ45_Connector;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Rear_Panel
+{
+    level           ( 3 3 );
+    faceZone        Rear_Panel_faces;
+    cellZone        Rear_Panel;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Retention_Frame
+{
+    level           ( 3 3 );
+    faceZone        Retention_Frame_faces;
+    cellZone        Retention_Frame;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Side_Wall
+{
+    level           ( 3 3 );
+    faceZone        Side_Wall_faces;
+    cellZone        Side_Wall;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Side_Wall001
+{
+    level           ( 3 3 );
+    faceZone        Side_Wall001_faces;
+    cellZone        Side_Wall001;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Top_Cover
+{
+    level           ( 3 3 );
+    faceZone        Top_Cover_faces;
+    cellZone        Top_Cover;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+USB_Connector
+{
+    level           ( 3 3 );
+    faceZone        USB_Connector_faces;
+    cellZone        USB_Connector;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VGA_Connector
+{
+    level           ( 3 3 );
+    faceZone        VGA_Connector_faces;
+    cellZone        VGA_Connector;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Heatsink
+{
+    level           ( 4 4 );
+    faceZone        VRM_Heatsink_faces;
+    cellZone        VRM_Heatsink;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Pad
+{
+    level           ( 4 4 );
+    faceZone        VRM_Pad_faces;
+    cellZone        VRM_Pad;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM001_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM001_PCB_faces;
+    cellZone        DIMM001_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM001_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM001_DRAM_faces;
+    cellZone        DIMM001_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM001_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM001_Slot_faces;
+    cellZone        DIMM001_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM002_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM002_PCB_faces;
+    cellZone        DIMM002_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM002_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM002_DRAM_faces;
+    cellZone        DIMM002_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM002_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM002_Slot_faces;
+    cellZone        DIMM002_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM003_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM003_PCB_faces;
+    cellZone        DIMM003_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM003_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM003_DRAM_faces;
+    cellZone        DIMM003_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM003_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM003_Slot_faces;
+    cellZone        DIMM003_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM004_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM004_PCB_faces;
+    cellZone        DIMM004_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM004_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM004_DRAM_faces;
+    cellZone        DIMM004_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM004_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM004_Slot_faces;
+    cellZone        DIMM004_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM005_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM005_PCB_faces;
+    cellZone        DIMM005_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM005_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM005_DRAM_faces;
+    cellZone        DIMM005_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM005_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM005_Slot_faces;
+    cellZone        DIMM005_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM006_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM006_PCB_faces;
+    cellZone        DIMM006_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM006_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM006_DRAM_faces;
+    cellZone        DIMM006_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM006_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM006_Slot_faces;
+    cellZone        DIMM006_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM007_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM007_PCB_faces;
+    cellZone        DIMM007_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM007_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM007_DRAM_faces;
+    cellZone        DIMM007_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM007_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM007_Slot_faces;
+    cellZone        DIMM007_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM008_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM008_PCB_faces;
+    cellZone        DIMM008_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM008_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM008_DRAM_faces;
+    cellZone        DIMM008_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM008_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM008_Slot_faces;
+    cellZone        DIMM008_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM009_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM009_PCB_faces;
+    cellZone        DIMM009_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM009_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM009_DRAM_faces;
+    cellZone        DIMM009_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM009_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM009_Slot_faces;
+    cellZone        DIMM009_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM010_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM010_PCB_faces;
+    cellZone        DIMM010_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM010_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM010_DRAM_faces;
+    cellZone        DIMM010_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM010_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM010_Slot_faces;
+    cellZone        DIMM010_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM011_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM011_PCB_faces;
+    cellZone        DIMM011_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM011_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM011_DRAM_faces;
+    cellZone        DIMM011_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM011_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM011_Slot_faces;
+    cellZone        DIMM011_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM012_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM012_PCB_faces;
+    cellZone        DIMM012_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM012_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM012_DRAM_faces;
+    cellZone        DIMM012_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM012_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM012_Slot_faces;
+    cellZone        DIMM012_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM013_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM013_PCB_faces;
+    cellZone        DIMM013_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM013_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM013_DRAM_faces;
+    cellZone        DIMM013_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM013_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM013_Slot_faces;
+    cellZone        DIMM013_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM014_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM014_PCB_faces;
+    cellZone        DIMM014_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM014_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM014_DRAM_faces;
+    cellZone        DIMM014_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM014_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM014_Slot_faces;
+    cellZone        DIMM014_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM015_PCB
+{
+    level           ( 3 3 );
+    faceZone        DIMM015_PCB_faces;
+    cellZone        DIMM015_PCB;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM015_DRAM
+{
+    level           ( 3 3 );
+    faceZone        DIMM015_DRAM_faces;
+    cellZone        DIMM015_DRAM;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+DIMM015_Slot
+{
+    level           ( 3 3 );
+    faceZone        DIMM015_Slot_faces;
+    cellZone        DIMM015_Slot;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Fan_Frame_instance000
+{
+    level           ( 3 3 );
+    faceZone        Fan_Frame_instance000_faces;
+    cellZone        Fan_Frame_instance000;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Fan_Frame_instance001
+{
+    level           ( 3 3 );
+    faceZone        Fan_Frame_instance001_faces;
+    cellZone        Fan_Frame_instance001;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Fan_Frame_instance002
+{
+    level           ( 3 3 );
+    faceZone        Fan_Frame_instance002_faces;
+    cellZone        Fan_Frame_instance002;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Fan_Frame_instance003
+{
+    level           ( 3 3 );
+    faceZone        Fan_Frame_instance003_faces;
+    cellZone        Fan_Frame_instance003;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Fan_Frame_instance004
+{
+    level           ( 3 3 );
+    faceZone        Fan_Frame_instance004_faces;
+    cellZone        Fan_Frame_instance004;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Fan_Frame_instance005
+{
+    level           ( 3 3 );
+    faceZone        Fan_Frame_instance005_faces;
+    cellZone        Fan_Frame_instance005;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Fan_Hub_instance000
+{
+    level           ( 3 3 );
+    faceZone        Fan_Hub_instance000_faces;
+    cellZone        Fan_Hub_instance000;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Fan_Hub_instance001
+{
+    level           ( 3 3 );
+    faceZone        Fan_Hub_instance001_faces;
+    cellZone        Fan_Hub_instance001;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Fan_Hub_instance002
+{
+    level           ( 3 3 );
+    faceZone        Fan_Hub_instance002_faces;
+    cellZone        Fan_Hub_instance002;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Fan_Hub_instance003
+{
+    level           ( 3 3 );
+    faceZone        Fan_Hub_instance003_faces;
+    cellZone        Fan_Hub_instance003;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Fan_Hub_instance004
+{
+    level           ( 3 3 );
+    faceZone        Fan_Hub_instance004_faces;
+    cellZone        Fan_Hub_instance004;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Fan_Hub_instance005
+{
+    level           ( 3 3 );
+    faceZone        Fan_Hub_instance005_faces;
+    cellZone        Fan_Hub_instance005;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Drive_2p_instance000
+{
+    level           ( 3 3 );
+    faceZone        Drive_2p_instance000_faces;
+    cellZone        Drive_2p_instance000;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Drive_2p_instance001
+{
+    level           ( 3 3 );
+    faceZone        Drive_2p_instance001_faces;
+    cellZone        Drive_2p_instance001;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Drive_2p_instance002
+{
+    level           ( 3 3 );
+    faceZone        Drive_2p_instance002_faces;
+    cellZone        Drive_2p_instance002;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Drive_2p_instance003
+{
+    level           ( 3 3 );
+    faceZone        Drive_2p_instance003_faces;
+    cellZone        Drive_2p_instance003;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Drive_Carrier_instance000
+{
+    level           ( 3 3 );
+    faceZone        Drive_Carrier_instance000_faces;
+    cellZone        Drive_Carrier_instance000;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Drive_Carrier_instance001
+{
+    level           ( 3 3 );
+    faceZone        Drive_Carrier_instance001_faces;
+    cellZone        Drive_Carrier_instance001;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Drive_Carrier_instance002
+{
+    level           ( 3 3 );
+    faceZone        Drive_Carrier_instance002_faces;
+    cellZone        Drive_Carrier_instance002;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Drive_Carrier_instance003
+{
+    level           ( 3 3 );
+    faceZone        Drive_Carrier_instance003_faces;
+    cellZone        Drive_Carrier_instance003;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Drive_Connector_instance000
+{
+    level           ( 3 3 );
+    faceZone        Drive_Connector_instance000_faces;
+    cellZone        Drive_Connector_instance000;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Drive_Connector_instance001
+{
+    level           ( 3 3 );
+    faceZone        Drive_Connector_instance001_faces;
+    cellZone        Drive_Connector_instance001;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Drive_Connector_instance002
+{
+    level           ( 3 3 );
+    faceZone        Drive_Connector_instance002_faces;
+    cellZone        Drive_Connector_instance002;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Drive_Connector_instance003
+{
+    level           ( 3 3 );
+    faceZone        Drive_Connector_instance003_faces;
+    cellZone        Drive_Connector_instance003;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Stage_instance000
+{
+    level           ( 4 4 );
+    faceZone        VRM_Stage_instance000_faces;
+    cellZone        VRM_Stage_instance000;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Stage_instance001
+{
+    level           ( 4 4 );
+    faceZone        VRM_Stage_instance001_faces;
+    cellZone        VRM_Stage_instance001;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Stage_instance002
+{
+    level           ( 4 4 );
+    faceZone        VRM_Stage_instance002_faces;
+    cellZone        VRM_Stage_instance002;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Stage_instance003
+{
+    level           ( 4 4 );
+    faceZone        VRM_Stage_instance003_faces;
+    cellZone        VRM_Stage_instance003;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Stage_instance004
+{
+    level           ( 4 4 );
+    faceZone        VRM_Stage_instance004_faces;
+    cellZone        VRM_Stage_instance004;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Stage_instance005
+{
+    level           ( 4 4 );
+    faceZone        VRM_Stage_instance005_faces;
+    cellZone        VRM_Stage_instance005;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Stage_instance006
+{
+    level           ( 4 4 );
+    faceZone        VRM_Stage_instance006_faces;
+    cellZone        VRM_Stage_instance006;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Stage_instance007
+{
+    level           ( 4 4 );
+    faceZone        VRM_Stage_instance007_faces;
+    cellZone        VRM_Stage_instance007;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Inductor_instance000
+{
+    level           ( 3 3 );
+    faceZone        VRM_Inductor_instance000_faces;
+    cellZone        VRM_Inductor_instance000;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Inductor_instance001
+{
+    level           ( 3 3 );
+    faceZone        VRM_Inductor_instance001_faces;
+    cellZone        VRM_Inductor_instance001;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Inductor_instance002
+{
+    level           ( 3 3 );
+    faceZone        VRM_Inductor_instance002_faces;
+    cellZone        VRM_Inductor_instance002;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Inductor_instance003
+{
+    level           ( 3 3 );
+    faceZone        VRM_Inductor_instance003_faces;
+    cellZone        VRM_Inductor_instance003;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Inductor_instance004
+{
+    level           ( 3 3 );
+    faceZone        VRM_Inductor_instance004_faces;
+    cellZone        VRM_Inductor_instance004;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Inductor_instance005
+{
+    level           ( 3 3 );
+    faceZone        VRM_Inductor_instance005_faces;
+    cellZone        VRM_Inductor_instance005;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Inductor_instance006
+{
+    level           ( 3 3 );
+    faceZone        VRM_Inductor_instance006_faces;
+    cellZone        VRM_Inductor_instance006;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+VRM_Inductor_instance007
+{
+    level           ( 3 3 );
+    faceZone        VRM_Inductor_instance007_faces;
+    cellZone        VRM_Inductor_instance007;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Capacitor_instance000
+{
+    level           ( 3 3 );
+    faceZone        Capacitor_instance000_faces;
+    cellZone        Capacitor_instance000;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Capacitor_instance001
+{
+    level           ( 3 3 );
+    faceZone        Capacitor_instance001_faces;
+    cellZone        Capacitor_instance001;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Capacitor_instance002
+{
+    level           ( 3 3 );
+    faceZone        Capacitor_instance002_faces;
+    cellZone        Capacitor_instance002;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Capacitor_instance003
+{
+    level           ( 3 3 );
+    faceZone        Capacitor_instance003_faces;
+    cellZone        Capacitor_instance003;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Capacitor_instance004
+{
+    level           ( 3 3 );
+    faceZone        Capacitor_instance004_faces;
+    cellZone        Capacitor_instance004;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Capacitor_instance005
+{
+    level           ( 3 3 );
+    faceZone        Capacitor_instance005_faces;
+    cellZone        Capacitor_instance005;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Capacitor_instance006
+{
+    level           ( 3 3 );
+    faceZone        Capacitor_instance006_faces;
+    cellZone        Capacitor_instance006;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Capacitor_instance007
+{
+    level           ( 3 3 );
+    faceZone        Capacitor_instance007_faces;
+    cellZone        Capacitor_instance007;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Standoff_instance000
+{
+    level           ( 3 3 );
+    faceZone        Standoff_instance000_faces;
+    cellZone        Standoff_instance000;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Standoff_instance001
+{
+    level           ( 3 3 );
+    faceZone        Standoff_instance001_faces;
+    cellZone        Standoff_instance001;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Standoff_instance002
+{
+    level           ( 3 3 );
+    faceZone        Standoff_instance002_faces;
+    cellZone        Standoff_instance002;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Standoff_instance003
+{
+    level           ( 3 3 );
+    faceZone        Standoff_instance003_faces;
+    cellZone        Standoff_instance003;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Standoff_instance004
+{
+    level           ( 3 3 );
+    faceZone        Standoff_instance004_faces;
+    cellZone        Standoff_instance004;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Standoff_instance005
+{
+    level           ( 3 3 );
+    faceZone        Standoff_instance005_faces;
+    cellZone        Standoff_instance005;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Standoff_instance006
+{
+    level           ( 3 3 );
+    faceZone        Standoff_instance006_faces;
+    cellZone        Standoff_instance006;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+Standoff_instance007
+{
+    level           ( 3 3 );
+    faceZone        Standoff_instance007_faces;
+    cellZone        Standoff_instance007;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+SFP_Cage_instance000
+{
+    level           ( 3 3 );
+    faceZone        SFP_Cage_instance000_faces;
+    cellZone        SFP_Cage_instance000;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+SFP_Cage_instance001
+{
+    level           ( 3 3 );
+    faceZone        SFP_Cage_instance001_faces;
+    cellZone        SFP_Cage_instance001;
+    cellZoneInside  inside;
+    faceType        internal;
+}
+
+
+// ************************************************************************* //
