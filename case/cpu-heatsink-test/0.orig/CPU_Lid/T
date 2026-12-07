@@ -1,0 +1,54 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+// TEMPLATE ONLY
+// Final boundary patches must be assigned after mesh separation.
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 308.15;
+
+boundaryField
+{
+    ".*_to_.*"
+    {
+        type compressible::turbulentTemperatureRadCoupledMixed;
+        Tnbr T;
+        kappaMethod solidThermo;
+
+        qr none;
+        qrNbr none;
+        thermalInertia false;
+        useImplicit false;
+
+        value uniform 308.15;
+    }
+
+    CPU_Lid_to_CPU_Heatsink
+    {
+        type compressible::turbulentTemperatureRadCoupledMixed;
+        Tnbr T;
+        kappaMethod solidThermo;
+
+        qr none;
+        qrNbr none;
+        thermalInertia false;
+        useImplicit false;
+
+        thicknessLayers (0.00009800995025);
+        kappaLayers     (4.0);
+
+        value uniform 308.15;
+    }
+
+    "procBoundary.*"
+    {
+        type processor;
+        value uniform 308.15;
+    }
+}

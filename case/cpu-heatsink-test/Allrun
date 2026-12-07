@@ -1,0 +1,9 @@
+#!/bin/bash
+
+set -eo pipefail
+
+cd "$(dirname "$0")"
+
+bash Allrun.pre
+
+bash Allrun.solve

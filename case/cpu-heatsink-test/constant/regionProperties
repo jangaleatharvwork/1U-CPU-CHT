@@ -1,0 +1,23 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      regionProperties;
+}
+
+regions
+(
+    fluid
+    (
+        domain0
+    )
+
+    solid
+    (
+        CPU_Die
+        CPU_Lid
+        CPU_Substrate
+        CPU_Heatsink
+    )
+);

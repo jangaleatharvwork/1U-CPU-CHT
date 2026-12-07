@@ -1,0 +1,175 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+FoamFile
+{
+    version         2;
+    format          ascii;
+    class           dictionary;
+    object          snappyHexMeshDict;
+}
+
+castellatedMesh false;
+
+snap            true;
+
+addLayers       false;
+
+geometry
+{
+    CPU_Die.stl
+    {
+        type            triSurfaceMesh;
+        name            CPU_Die;
+    }
+    CPU_Lid.stl
+    {
+        type            triSurfaceMesh;
+        name            CPU_Lid;
+    }
+    CPU_Substrate.stl
+    {
+        type            triSurfaceMesh;
+        name            CPU_Substrate;
+    }
+    CPU_Heatsink.stl
+    {
+        type            triSurfaceMesh;
+        name            CPU_Heatsink;
+    }
+}
+
+castellatedMeshControls
+{
+    maxLocalCells   300000;
+    maxGlobalCells  2000000;
+    minRefinementCells 0;
+    nCellsBetweenLevels 1;
+    maxLoadUnbalance 0.1;
+    resolveFeatureAngle 30;
+    allowFreeStandingZoneFaces false;
+    features        ( );
+    refinementSurfaces
+    {
+        CPU_Die
+        {
+            level           ( 3 3 );
+            faceZone        CPU_Die_faces;
+            cellZone        CPU_Die;
+            cellZoneInside  inside;
+            faceType        internal;
+        }
+        CPU_Lid
+        {
+            level           ( 3 3 );
+            faceZone        CPU_Lid_faces;
+            cellZone        CPU_Lid;
+            cellZoneInside  inside;
+            faceType        internal;
+        }
+        CPU_Substrate
+        {
+            level           ( 3 3 );
+            faceZone        CPU_Substrate_faces;
+            cellZone        CPU_Substrate;
+            cellZoneInside  inside;
+            faceType        internal;
+        }
+        CPU_Heatsink
+        {
+            level           ( 2 2 );
+            faceZone        CPU_Heatsink_faces;
+            cellZone        CPU_Heatsink;
+            cellZoneInside  inside;
+            faceType        internal;
+        }
+    }
+    refinementRegions
+    {
+    }
+    locationInMesh  ( 0.2143 0.0283 0.2253 );
+}
+
+snapControls
+{
+    nSmoothPatch    3;
+    tolerance       2;
+    nSolveIter      50;
+    nRelaxIter      5;
+    nFeatureSnapIter 10;
+    implicitFeatureSnap true;
+    explicitFeatureSnap false;
+    multiRegionFeatureSnap true;
+    detectNearSurfacesSnap true;
+}
+
+addLayersControls
+{
+    layers
+    {
+    }
+    relativeSizes   true;
+    expansionRatio  1.2;
+    firstLayerThickness 0.1;
+    minThickness    1e-06;
+    nGrow           0;
+    featureAngle    85;
+    nRelaxIter      5;
+    nSmoothSurfaceNormals 10;
+    nSmoothNormals  3;
+    nSmoothThickness 10;
+    maxFaceThicknessRatio 0.2;
+    maxThicknessToMedialRatio 0.3;
+    minMedialAxisAngle 90;
+    nBufferCellsNoExtrude 0;
+    nLayerIter      50;
+}
+
+meshQualityControls
+{
+    minVol          1e-13;
+    minTetQuality   1e-16;
+    minArea         1e-13;
+    minTwist        0.05;
+    minDeterminant  1e-06;
+    minFaceWeight   0.02;
+    minVolRatio     0.01;
+    minTriangleTwist -1;
+    minFlatness     0.5;
+    maxNonOrtho     70;
+    maxBoundarySkewness 20;
+    maxInternalSkewness 4;
+    maxConcave      80;
+    nSmoothScale    4;
+    errorReduction  0.75;
+    relaxed
+    {
+        minVol          1e-30;
+        minTetQuality   1e-30;
+        minArea         1e-30;
+        minTwist        0.001;
+        minDeterminant  1e-06;
+        minFaceWeight   1e-06;
+        minVolRatio     0.01;
+        minTriangleTwist -1;
+        minFlatness     0.5;
+        maxNonOrtho     75;
+        maxBoundarySkewness 20;
+        maxInternalSkewness 8;
+        maxConcave      80;
+        nSmoothScale    4;
+        errorReduction  0.75;
+    }
+}
+
+debug           0;
+
+mergeTolerance  1e-08;
+
+
+// ************************************************************************* //

@@ -61,3 +61,12 @@ refinementBackup.*/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+
+# OpenFOAM automation scripts
+!/case/*/Allrun*
+!/case/*/Allclean*
+!/case/*/README.md
+
+# Master initial conditions
+!/case/*/0.orig/

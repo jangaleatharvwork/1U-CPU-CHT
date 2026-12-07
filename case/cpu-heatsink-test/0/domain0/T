@@ -1,0 +1,56 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+// TEMPLATE ONLY
+// Final boundary patches must be assigned after mesh separation.
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField uniform 308.15;
+
+boundaryField
+{
+    inlet
+    {
+        type fixedValue;
+        value uniform 308.15;
+    }
+
+    outlet
+    {
+        type inletOutlet;
+        inletValue uniform 308.15;
+        value uniform 308.15;
+    }
+
+    ".*Wall"
+    {
+        type zeroGradient;
+    }
+
+    "domain0_to_.*"
+    {
+        type compressible::turbulentTemperatureRadCoupledMixed;
+
+        Tnbr T;
+        kappaMethod fluidThermo;
+
+        qr none;
+        qrNbr none;
+        thermalInertia false;
+        useImplicit false;
+
+        value uniform 308.15;
+    }
+
+    "procBoundary.*"
+    {
+        type processor;
+        value uniform 308.15;
+    }
+}

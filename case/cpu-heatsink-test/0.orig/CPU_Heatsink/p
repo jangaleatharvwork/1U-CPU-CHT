@@ -1,0 +1,33 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p;
+}
+
+// TEMPLATE ONLY
+// Final boundary patches must be assigned after mesh separation.
+
+dimensions      [1 -1 -2 0 0 0 0];
+
+internalField uniform 100000;
+
+boundaryField
+{
+    ".*_to_.*"
+    {
+        type zeroGradient;
+    }
+
+    topWall
+    {
+        type zeroGradient;
+    }
+
+    "procBoundary.*"
+    {
+        type processor;
+        value uniform 100000;
+    }
+}

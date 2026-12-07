@@ -1,0 +1,199 @@
+#!/bin/bash
+
+set -eo pipefail
+
+cd "$(dirname "$0")"
+
+. "${WM_PROJECT_DIR:?}/bin/tools/RunFunctions"
+
+export OMP_NUM_THREADS=1
+
+# Prevent accidental overwriting of existing meshes.
+if compgen -G 'processor*' >/dev/null ||
+   [ -d constant/polyMesh ]; then
+    echo "ERROR: Existing computational mesh detected."
+    echo "Use a fresh case directory."
+    exit 1
+fi
+
+NPROCS=$(getNumberOfProcessors)
+
+if [ "$NPROCS" != "8" ]; then
+    echo "ERROR: This baseline requires 8 processors."
+    exit 1
+fi
+
+REGIONS=(
+    domain0
+    CPU_Die
+    CPU_Lid
+    CPU_Substrate
+    CPU_Heatsink
+)
+
+MPI=(
+    mpirun
+    --allow-run-as-root
+    --use-hwthread-cpus
+    --bind-to none
+    --stdin none
+    -np "$NPROCS"
+)
+
+# Parallel execution with live logging.
+runMPI()
+{
+    local LOG="$1"
+    shift
+
+    echo
+    echo "Running: $*"
+
+    "${MPI[@]}" "$@" -parallel \
+        </dev/null 2>&1 | tee "$LOG"
+}
+
+echo "===== PREFLIGHT CHECK ====="
+
+free -h
+df -h .
+
+test -d 0.orig
+test -s system/blockMeshDict
+test -s system/snappyHexMeshDict.castellated
+test -s system/snappyHexMeshDict.snap
+test -s constant/regionProperties
+
+test "$(find 0.orig -type f | wc -l)" -eq 16
+
+for REGION in "${REGIONS[@]}"
+do
+    test -s "system/$REGION/fvSchemes"
+    test -s "system/$REGION/fvSolution"
+    test -s "constant/$REGION/thermophysicalProperties"
+done
+
+test "$(foamDictionary system/controlDict \
+    -entry startFrom -value)" = "startTime"
+
+test "$(foamDictionary system/controlDict \
+    -entry startTime -value)" = "0"
+
+echo
+echo "===== BACKGROUND MESH ====="
+
+mkdir -p 0
+
+runApplication -o blockMesh
+
+echo
+echo "===== AUTOMATIC DECOMPOSITION ====="
+
+runApplication -o decomposePar -no-fields
+
+echo
+echo "===== PARALLEL CASTELLATION ====="
+
+runMPI log.snappyHexMesh.castellated \
+    snappyHexMesh \
+    -dict system/snappyHexMeshDict.castellated \
+    -overwrite
+
+echo
+echo "===== PARALLEL SNAPPING ====="
+
+runMPI log.snappyHexMesh.snap \
+    snappyHexMesh \
+    -dict system/snappyHexMeshDict.snap \
+    -overwrite
+
+echo
+echo "===== CHECKING COMBINED MESH ====="
+
+runMPI log.checkMesh.combined \
+    checkMesh -constant
+
+grep -q 'Mesh OK' log.checkMesh.combined
+
+echo
+echo "===== SPLITTING COMPUTATIONAL REGIONS ====="
+
+REGION_BACKUP=$(mktemp)
+
+cp constant/regionProperties "$REGION_BACKUP"
+
+trap 'cp "$REGION_BACKUP" constant/regionProperties;
+      rm -f "$REGION_BACKUP"' EXIT
+
+runMPI log.splitMeshRegions \
+    splitMeshRegions -cellZones -overwrite
+
+# Preserve our manually configured region definitions.
+cp "$REGION_BACKUP" constant/regionProperties
+
+echo
+echo "===== REMOVING GENERATED NUMERICS ====="
+
+for ((i=0; i<NPROCS; i++))
+do
+    for REGION in "${REGIONS[@]}"
+    do
+        rm -f \
+            "processor$i/system/$REGION/fvSchemes" \
+            "processor$i/system/$REGION/fvSolution"
+    done
+done
+
+echo
+echo "===== VALIDATING REGION MESHES ====="
+
+for REGION in "${REGIONS[@]}"
+do
+    runMPI "log.checkMesh.$REGION" \
+        checkMesh -constant -region "$REGION"
+
+    grep -q 'Mesh OK' "log.checkMesh.$REGION"
+done
+
+echo
+echo "===== RESTORING INITIAL CONDITIONS ====="
+
+restore0Dir
+
+restore0Dir -processor
+
+echo
+echo "===== VERIFYING PROCESSOR FIELDS ====="
+
+COUNT=0
+
+for ((i=0; i<NPROCS; i++))
+do
+    for REGION in "${REGIONS[@]}"
+    do
+        test -s \
+            "processor$i/constant/$REGION/polyMesh/boundary"
+
+        for SOURCE in "0.orig/$REGION/"*
+        do
+            FIELD=$(basename "$SOURCE")
+
+            cmp "$SOURCE" \
+                "processor$i/0/$REGION/$FIELD"
+
+            COUNT=$((COUNT+1))
+        done
+    done
+
+    echo "PASS: processor$i"
+done
+
+test "$COUNT" -eq $((16*NPROCS))
+
+echo
+echo "========================================"
+echo "CASE PREPARATION COMPLETE"
+echo "Processors: $NPROCS"
+echo "Regions: ${#REGIONS[@]}"
+echo "Initial fields: $COUNT"
+echo "========================================"

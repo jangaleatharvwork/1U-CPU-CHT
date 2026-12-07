@@ -36,3 +36,135 @@ timeFormat      general;
 timePrecision   6;
 
 runTimeModifiable true;
+
+functions
+{
+    CPU_Temperature
+    {
+        type            fieldMinMax;
+        libs            (fieldFunctionObjects);
+        region          CPU_Die;
+
+        fields          (T);
+        mode            magnitude;
+        location        true;
+
+        executeControl  timeStep;
+        executeInterval 1;
+        writeControl    timeStep;
+        writeInterval   1;
+        log             true;
+    }
+
+    InletMassFlow
+    {
+        type            surfaceFieldValue;
+        libs            (fieldFunctionObjects);
+        region          domain0;
+
+        regionType      patch;
+        name            inlet;
+
+        operation       sum;
+        fields          (phi);
+        writeFields     false;
+
+        executeControl  timeStep;
+        executeInterval 1;
+        writeControl    timeStep;
+        writeInterval   1;
+    }
+
+    OutletMassFlow
+    {
+        type            surfaceFieldValue;
+        libs            (fieldFunctionObjects);
+        region          domain0;
+
+        regionType      patch;
+        name            outlet;
+
+        operation       sum;
+        fields          (phi);
+        writeFields     false;
+
+        executeControl  timeStep;
+        executeInterval 1;
+        writeControl    timeStep;
+        writeInterval   1;
+    }
+
+    InletTemperatureFlux
+    {
+        type            surfaceFieldValue;
+        libs            (fieldFunctionObjects);
+        region          domain0;
+
+        regionType      patch;
+        name            inlet;
+
+        operation       weightedSum;
+        weightField     phi;
+        fields          (T);
+        writeFields     false;
+
+        executeControl  timeStep;
+        executeInterval 1;
+        writeControl    timeStep;
+        writeInterval   1;
+    }
+
+    OutletTemperatureFlux
+    {
+        type            surfaceFieldValue;
+        libs            (fieldFunctionObjects);
+        region          domain0;
+
+        regionType      patch;
+        name            outlet;
+
+        operation       weightedSum;
+        weightField     phi;
+        fields          (T);
+        writeFields     false;
+
+        executeControl  timeStep;
+        executeInterval 1;
+        writeControl    timeStep;
+        writeInterval   1;
+    }
+
+    OutletAbsoluteMassFlow
+    {
+        type            surfaceFieldValue;
+        libs            (fieldFunctionObjects);
+        region          domain0;
+
+        regionType      patch;
+        name            outlet;
+
+        operation       sumMag;
+        fields          (phi);
+        writeFields     false;
+
+        executeControl  timeStep;
+        executeInterval 1;
+        writeControl    timeStep;
+        writeInterval   1;
+    }
+
+    AirYPlus
+    {
+        type            yPlus;
+        libs            (fieldFunctionObjects);
+        region          domain0;
+
+        writeFields     false;
+        useWallFunction true;
+
+        executeControl  timeStep;
+        executeInterval 25;
+        writeControl    timeStep;
+        writeInterval   25;
+    }
+}

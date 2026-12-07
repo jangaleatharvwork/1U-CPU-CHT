@@ -1,0 +1,11 @@
+# Default text handling
+* text=auto
+
+# Linux-compatible automation scripts
+*.sh text eol=lf
+Allrun* text eol=lf
+Allclean* text eol=lf
+
+# Preserve binary geometry
+*.stl binary
+*.STL binary

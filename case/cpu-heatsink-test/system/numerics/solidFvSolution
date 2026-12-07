@@ -1,0 +1,28 @@
+// Shared solver settings for all solid regions
+
+solvers
+{
+    h
+    {
+        solver          PCG;
+
+        preconditioner  DIC;
+
+        tolerance       1e-8;
+
+        relTol          0.01;
+    }
+}
+
+SIMPLE
+{
+    nNonOrthogonalCorrectors 1;
+}
+
+relaxationFactors
+{
+    equations
+    {
+        h               0.9;
+    }
+}

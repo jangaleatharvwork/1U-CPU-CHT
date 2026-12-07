@@ -1,0 +1,36 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      alphat;
+}
+
+// TEMPLATE ONLY
+// Final boundary patches must be assigned after mesh separation.
+
+dimensions      [1 -1 -1 0 0 0 0];
+
+internalField uniform 0;
+
+boundaryField
+{
+    "(inlet|outlet)"
+    {
+        type calculated;
+        value uniform 0;
+    }
+
+    "(.*Wall|domain0_to_.*)"
+    {
+        type compressible::alphatWallFunction;
+        Prt 0.85;
+        value uniform 0;
+    }
+
+    "procBoundary.*"
+    {
+        type processor;
+        value uniform 0;
+    }
+}

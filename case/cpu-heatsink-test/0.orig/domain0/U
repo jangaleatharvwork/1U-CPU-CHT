@@ -1,0 +1,40 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+
+// TEMPLATE ONLY
+// Final boundary patches must be assigned after mesh separation.
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField uniform (0 0 2.75);
+
+boundaryField
+{
+    inlet
+    {
+        type fixedValue;
+        value uniform (0 0 2.75);
+    }
+
+    outlet
+    {
+        type pressureInletOutletVelocity;
+        value uniform (0 0 2.75);
+    }
+
+    "(.*Wall|domain0_to_.*)"
+    {
+        type noSlip;
+    }
+
+    "procBoundary.*"
+    {
+        type processor;
+        value uniform (0 0 2.75);
+    }
+}

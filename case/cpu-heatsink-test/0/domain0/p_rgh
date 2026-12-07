@@ -1,0 +1,42 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p_rgh;
+}
+
+// TEMPLATE ONLY
+// Final boundary patches must be assigned after mesh separation.
+
+dimensions      [1 -1 -2 0 0 0 0];
+
+internalField uniform 100000;
+
+boundaryField
+{
+    inlet
+    {
+        type fixedFluxPressure;
+        value uniform 100000;
+    }
+
+    outlet
+    {
+        type prghPressure;
+        p uniform 100000;
+        value uniform 100000;
+    }
+
+    "(.*Wall|domain0_to_.*)"
+    {
+        type fixedFluxPressure;
+        value uniform 100000;
+    }
+
+    "procBoundary.*"
+    {
+        type processor;
+        value uniform 100000;
+    }
+}

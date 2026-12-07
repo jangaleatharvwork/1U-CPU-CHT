@@ -1,0 +1,59 @@
+#!/bin/bash
+
+set -eo pipefail
+
+cd "$(dirname "$0")"
+
+. "${WM_PROJECT_DIR:?}/bin/tools/RunFunctions"
+
+export OMP_NUM_THREADS=1
+
+NPROCS=$(getNumberOfProcessors)
+SOLVER=$(getApplication)
+
+if [ "$NPROCS" -lt 1 ] || [ "$NPROCS" -gt 8 ]; then
+    echo "ERROR: Invalid processor count: $NPROCS"
+    exit 1
+fi
+
+for ((i=0; i<NPROCS; i++))
+do
+    for REGION in \
+        domain0 \
+        CPU_Die \
+        CPU_Lid \
+        CPU_Substrate \
+        CPU_Heatsink
+    do
+        test -s \
+            "processor$i/constant/$REGION/polyMesh/boundary"
+    done
+done
+
+echo "========================================"
+echo "CPU CHT SIMULATION"
+echo "========================================"
+echo "Solver: $SOLVER"
+echo "MPI processes: $NPROCS"
+echo "Case: $PWD"
+
+echo
+free -h
+df -h .
+
+LOG="log.solver.$(date +%Y%m%d-%H%M%S)"
+
+echo
+echo "Solver log: $LOG"
+
+mpirun \
+    --allow-run-as-root \
+    --use-hwthread-cpus \
+    --bind-to none \
+    --stdin none \
+    -np "$NPROCS" \
+    "$SOLVER" -parallel \
+    </dev/null 2>&1 | tee "$LOG"
+
+echo
+echo "SOLVER COMPLETED SUCCESSFULLY"

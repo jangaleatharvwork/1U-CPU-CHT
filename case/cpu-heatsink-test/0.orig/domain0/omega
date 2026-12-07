@@ -1,0 +1,42 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      omega;
+}
+
+// TEMPLATE ONLY
+// Final boundary patches must be assigned after mesh separation.
+
+dimensions      [0 0 -1 0 0 0 0];
+
+internalField uniform 102.5;
+
+boundaryField
+{
+    inlet
+    {
+        type fixedValue;
+        value uniform 102.5;
+    }
+
+    outlet
+    {
+        type inletOutlet;
+        inletValue uniform 102.5;
+        value uniform 102.5;
+    }
+
+    "(.*Wall|domain0_to_.*)"
+    {
+        type omegaWallFunction;
+        value uniform 102.5;
+    }
+
+    "procBoundary.*"
+    {
+        type processor;
+        value uniform 102.5;
+    }
+}
